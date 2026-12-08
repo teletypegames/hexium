@@ -3,3 +3,6 @@ build/
 *.zip
 .version
 *.prg
+selftest.png
+*.sym
+*.lst

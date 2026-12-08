@@ -5,5 +5,5 @@
   "desc": "A hexagonal infection board game for the Commodore 64: clone into the next cell or jump two, turn every neighbouring enemy piece to your colour, and own the board against the computer or a friend.",
   "license": "MIT",
   "category": "game",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

@@ -7,7 +7,8 @@ PROJECT = hexium
 ASM    = acme
 EMU    = x64sc
 SRC    = main.asm
-SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard boards/*.asm)
+HEXGEN = cd tools/hexgen && go run . -root ../..
 TARGET ?= $(PROJECT).prg
 
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
@@ -40,12 +41,23 @@ run: build
 	$(EMU) $(TARGET)
 
 check: build
+	cd tools/hexgen && go test ./...
+	$(HEXGEN) check
+
+# boards/boards.asm and boards/selftest.asm from boards/boards.txt (commit the result)
+boards:
+	$(HEXGEN) generate
+
+# plays the self-test games in the emulator, computer against computer; the result screen is selftest.png
+selftest:
+	$(ASM) -f cbm -DAUTOPLAY=1 -o $(PROJECT)-selftest.prg $(SRC)
+	$(EMU) -console -warp -autostartprgmode 1 -limitcycles 1400000000 -exitscreenshot selftest.png $(PROJECT)-selftest.prg >/dev/null 2>&1 || true
 
 clean:
-	rm -f $(TARGET) $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
+	rm -f $(TARGET) selftest.png $(PROJECT)-*.prg $(PROJECT)-*.metadata.json $(VERSION_FILE)
 
 rebuild: clean build
 
 rebuildrun: clean build run
 
-.PHONY: all deps build run check clean rebuild rebuildrun
+.PHONY: all deps build run check boards selftest clean rebuild rebuildrun

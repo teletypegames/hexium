@@ -1,0 +1,234 @@
+# Hexium boards: the source of boards/boards.asm (make boards).
+#
+# opponent <name> <depth> <budget> <line>: depth 0 plays a random move, 1-3 searches
+#   that many moves ahead within <budget> nodes of the search.
+# board <opponent> <name>, then nine rows of nine cells q = 0..8; row r is indented
+#   r spaces, so the drawing looks like the screen. - off, . empty, a side a, b side b.
+#   A board must look the same from side b (turned half way round).
+
+opponent spore 0 1 a spore. it drifts on the wind.
+opponent moss 1 65535 moss grabs whatever is next to it.
+opponent quartz 2 65535 quartz thinks one move ahead of you.
+opponent cobalt 3 120 cobalt plans, but not for long.
+opponent iridium 3 260 iridium has seen this board before.
+opponent queen 3 300 the hexium queen. she never blinks.
+
+board spore first light
+- - - - - - - - -
+ - - - - a . . b -
+  - - - . . . . . -
+   - - . . . . . . -
+    - b . . . . . a -
+     - . . . . . . - -
+      - . . . . . - - -
+       - a . . b - - - -
+        - - - - - - - - -
+
+board spore little hive
+- - - - - - - - -
+ - - - - a . . b -
+  - - - . . . . . -
+   - - . . . . . . -
+    - b . . - . . a -
+     - . . . . . . - -
+      - . . . . . - - -
+       - a . . b - - - -
+        - - - - - - - - -
+
+board spore the hive
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . . . . . .
+   - . . . . . . . .
+    b . . . . . . . a
+     . . . . . . . . -
+      . . . . . . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board moss moss ring
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . . . . . .
+   - . . . - - . . .
+    b . . - - - . . a
+     . . . - - . . . -
+      . . . . . . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board moss snowflake
+- - - - a - - - b
+ - - - - . - - . -
+  - - - - . - . - -
+   - - - - . . - - -
+    b . . . . . . . a
+     - - - . . - - - -
+      - - . - . - - - -
+       - . - - . - - - -
+        a - - - b - - - -
+
+board moss honeycomb
+- - - - a . - . .
+ - - - . - . . b .
+  - - - . . - . . -
+   - . . - . . - . .
+    b - . . - . . - a
+     . . - . . - . . -
+      - . . - . . - - -
+       . a . . - . - - -
+        . . - . b - - - -
+
+board quartz diamond
+a . . . b . . . .
+ . . . . . . . . .
+  . . . . . . . . .
+   . . . . . . . . .
+    . . . . . . . . .
+     . . . . . . . . .
+      . . . . . . . . .
+       . . . . . . . . .
+        . . . . a . . . b
+
+board quartz crossroads
+- - - - a . - . b
+ - - - . . . . . .
+  - - - . . . . . -
+   - . . . . . . . .
+    b . . . . . . . a
+     . . . . . . . . -
+      - . . . . . - - -
+       . . . . . . - - -
+        a . - . b - - - -
+
+board quartz the lens
+- - - - . - - - -
+ - - - . . . - - -
+  - - . . . . b - -
+   - . . . . . . . -
+    b . . . . . . . a
+     - . . . . . . . -
+      - - a . . . . - -
+       - - - . . . - - -
+        - - - - . - - - -
+
+board quartz broken hive
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . - . - . .
+   - . . . . . . . .
+    b . - . . . - . a
+     . . . . . . . . -
+      . . - . - . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board cobalt twin pools
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . . . . . .
+   - . . - . - - . .
+    b . - - . - - . a
+     . . - - . - . . -
+      . . . . . . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board cobalt starfall
+- - - - a . . . b
+ - - - . - - - - .
+  - - . - . . . - .
+   - . - . . . . - .
+    b - . . . . . - a
+     . - . . . . - . -
+      . - . . . - . - -
+       . - - - - . - - -
+        a . . . b - - - -
+
+board cobalt long hall
+- - - - - - - - -
+ - - - - - - - - -
+  . . a . . . . . .
+   . . . . . . . . .
+    b . . . . . . . a
+     . . . . . . . . .
+      . . . . . . b . .
+       - - - - - - - - -
+        - - - - - - - - -
+
+board cobalt the sieve
+- - - - a - . - b
+ - - - - . - - . -
+  - - . - - . - - .
+   - - - . - - . - -
+    b . - - . - - . a
+     - - . - - . - - -
+      . - - . - - . - -
+       - . - - . - - - -
+        a - . - b - - - -
+
+board iridium big diamond
+- a . - . . - . .
+ . - . . - . . - .
+  . . - . . - . . -
+   - . . - . . - . a
+    . - . . - . . - .
+     b . - . . - . . -
+      - . . - . . - . .
+       . - . . - . . - .
+        . . - . . - . b -
+
+board iridium three moons
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . - - - . .
+   - . . - . . - . .
+    b . - . . . - . a
+     . . - . . - . . -
+      . . - - - . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board iridium open sky
+a . . . . . b . .
+ . . . . . . . . .
+  . . . . . . . . .
+   . . . . . . . . .
+    a . . . . . . . b
+     . . . . . . . . .
+      . . . . . . . . .
+       . . . . . . . . .
+        . . a . . . . . b
+
+board iridium the maze
+- - - - a . . . b
+ - - - . . - - . .
+  - - . - . . . - .
+   - . - . . . . - .
+    b . . . . . . . a
+     . - . . . . - . -
+      . - . . . - . - -
+       . . - - . . - - -
+        a . . . b - - - -
+
+board queen crown
+- - - - a . . . b
+ - - - . . . . . .
+  - - . . . . a . .
+   - . . . - - . . .
+    b . . - . - . . a
+     . . . - - . . . -
+      . . b . . . . - -
+       . . . . . . - - -
+        a . . . b - - - -
+
+board queen the throne
+. . . . a . . . b
+ . . . . . . . . .
+  . . . . . . . . .
+   . . . . . . . . .
+    b . . . . . . . a
+     . . . . . . . . .
+      . . . . . . . . .
+       . . . . . . . . .
+        a . . . b . . . .
