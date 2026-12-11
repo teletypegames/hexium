@@ -3,6 +3,8 @@
   "title": "Hexium",
   "author": "Teletype Games",
   "desc": "A hexagonal infection board game for the Commodore 64: clone into the next cell or jump two, turn every neighbouring enemy piece to your colour, and own the board against the computer or a friend.",
+  "site": "https://git.teletypegames.org/games/hexium",
+  "repo": "https://git.teletypegames.org/games/hexium",
   "license": "MIT",
   "category": "game",
   "version": "0.2.0"
