@@ -1,8 +1,9 @@
 package main
 
 import (
+	"git.teletypegames.org/libs/acmelib/tools/acmegen"
+
 	"fmt"
-	"hash/fnv"
 	"strings"
 )
 
@@ -28,20 +29,12 @@ var tests = []test{
 	{19, 4, 5, 0x789a},
 }
 
-func groups(n int) int { return (n + groupSize - 1) / groupSize }
+func groups(n int) int { return acmegen.Groups(n, groupSize) }
 
 func passwords(n int) []string {
 	var out []string
 	for g := 0; g < n; g++ {
-		h := fnv.New32a()
-		fmt.Fprintf(h, "hexium-g%d", g)
-		v := h.Sum32()
-		w := ""
-		for i := 0; i < 4; i++ {
-			w += string(rune('a' + v%26))
-			v /= 26
-		}
-		out = append(out, w)
+		out = append(out, acmegen.Letters(acmegen.FNV32a(fmt.Sprintf("hexium-g%d", g)), acmegen.Lower, 4))
 	}
 	return out
 }

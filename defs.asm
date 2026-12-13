@@ -42,65 +42,9 @@ GROUP       = 5                         ; boards a password covers
 SCORE_MIN   = 1                         ; -127
 SCORE_MAX   = 255                       ; +127
 
-; VIC-II
-VIC_SPRX    = $d000
-VIC_SPRY    = $d001
-VIC_SPRXHI  = $d010
-VIC_CR1     = $d011
-VIC_RASTER  = $d012
-VIC_SPREN   = $d015
-VIC_CR2     = $d016
-VIC_SPRDH   = $d017
-VIC_MEM     = $d018
-VIC_IRQ     = $d019
-VIC_IRQEN   = $d01a
-VIC_SPRPRI  = $d01b
-VIC_SPRMC   = $d01c
-VIC_SPRDW   = $d01d
-VIC_BORDER  = $d020
-VIC_BG      = $d021
-VIC_SPRCOL  = $d027
-CR1_ON      = $1b
-CR2_HIRES   = $08
-
-; CIA
-CIA1_PRA    = $dc00
-CIA1_PRB    = $dc01
-CIA1_ICR    = $dc0d
-CIA2_ICR    = $dd0d
-
-; SID
-SID         = $d400
-SID_V1      = SID
-SID_V2      = SID + 7
-SID_V3      = SID + 14
-SID_VOL     = SID + 24
-
 ; KERNAL
-IRQVEC      = $0314
-SCNKEY      = $ff9f
-GETIN       = $ffe4
-IRQ_EXIT    = $ea81
 
 RASTER_BOT  = 250
-
-; colours
-BLACK = 0
-WHITE = 1
-RED = 2
-CYAN = 3
-PURPLE = 4
-GREEN = 5
-BLUE = 6
-YELLOW = 7
-ORANGE = 8
-BROWN = 9
-LRED = 10
-DGREY = 11
-GREY = 12
-LGREEN = 13
-LBLUE = 14
-LGREY = 15
 
 COL_A       = LRED
 COL_B       = CYAN
@@ -146,3 +90,7 @@ tmp5        = $2a
 tmp6        = $2b
 mt          = $2c                       ; the move lists of the current ply
 mf          = $2e
+
+; acmelib switches
+ACMELIB_JOY1 = 1                        ; both joysticks
+IRQ_EXIT    = IRQ_EXIT_SHORT

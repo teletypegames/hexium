@@ -11,6 +11,8 @@ SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard boards/*.asm)
 HEXGEN = cd tools/hexgen && go run . -root ../..
 TARGET ?= $(PROJECT).prg
 
+include lib/acmelib/acmelib.mk
+
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
 
 UNAME_S := $(shell uname -s)
@@ -34,7 +36,7 @@ endif
 
 build: $(TARGET)
 
-$(TARGET): $(SRCS)
+$(TARGET): $(SRCS) $(ACMELIB_SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
 run: build
